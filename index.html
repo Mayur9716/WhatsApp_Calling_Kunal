@@ -56,6 +56,8 @@
   .pill { display: inline-flex; align-items: center; gap: 10px; background: #fffaf0; padding: 9px 20px; border-radius: 999px;
     font-weight: 700; font-size: 17px; color: var(--teal-d); box-shadow: 0 2px 6px rgba(60,80,20,.08); }
   .pill .ico { width: 26px; height: 26px; }
+  .pname { margin: 14px 8px 0; font-size: 24px; font-weight: 800; line-height: 1.2; color: #1d4a3a; word-break: break-word; }
+  .pname + .numrow { margin-top: 6px; }
   .numrow { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 14px 0 10px; }
   .number { font-size: 40px; font-weight: 800; letter-spacing: .5px; color: var(--teal-d); }
   .spark { width: 36px; height: 36px; stroke: var(--orange); stroke-width: 3.2; stroke-linecap: round; fill: none; flex: none; }
@@ -114,6 +116,7 @@
 
     <div id="person" class="person hidden">
       <div class="pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Next person to call</div>
+      <div class="pname hidden" id="pname"></div>
       <div class="numrow">
         <svg class="spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M34 6 24 14M36 20H22M34 34 24 26" /></svg>
         <div class="number" id="number"></div>
@@ -144,7 +147,7 @@
   const $ = id => document.getElementById(id);
   const el = {
     caller: $('caller'), city: $('city'), find: $('findBtn'), submit: $('submitBtn'),
-    person: $('person'), number: $('number'), call: $('callBtn'), note: $('reserveNote'),
+    person: $('person'), pname: $('pname'), number: $('number'), call: $('callBtn'), note: $('reserveNote'),
     statusList: $('statusList'), statusSection: $('statusSection'), msg: $('msg'), autoNext: $('autoNext')
   };
 
@@ -297,6 +300,8 @@
   function setPerson(p) {
     current = p;
     if (p) {
+      el.pname.textContent = p.name || '';
+      el.pname.classList.toggle('hidden', !p.name);
       el.number.textContent = p.number;
       el.call.href = 'tel:' + p.number;
       el.note.textContent = 'Reserved for you for ' + reservationMinutes + ' minutes.';
@@ -304,6 +309,8 @@
     } else {
       el.person.classList.add('hidden');
       el.number.textContent = '';
+      el.pname.textContent = '';
+      el.pname.classList.add('hidden');
     }
     // The status options only exist while there is a number to give a status to.
     el.statusSection.classList.toggle('hidden', !p);

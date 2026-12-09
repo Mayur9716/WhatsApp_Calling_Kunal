@@ -240,7 +240,7 @@
         <a class="sample" href="sample-upload.csv" download>⬇ Sample CSV</a>
         <p class="muted">
           The first row must be headers. Required columns: <b>City</b> and <b>Number</b>.
-          Optional: Purpose, Group Added, Caller Name, Calling Status, Date, Last Update History.
+          Optional: <b>Name</b> (shown to callers before the number), Purpose, Group Added, Caller Name, Calling Status, Date, Last Update History.
           Rows without a city or number are skipped. Duplicates are <b>not</b> removed,
           so don’t upload the same file twice. The sample file has an Instructions sheet.
         </p>
@@ -645,7 +645,8 @@
     status:      ['callingstatus', 'status'],
     group_added: ['groupadded', 'group'],
     purpose:     ['purpose'],
-    last_update: ['lastupdatehistory', 'lastupdate']
+    last_update: ['lastupdatehistory', 'lastupdate'],
+    contact_name: ['name', 'personname', 'contactname', 'fullname', 'nameofperson']
   };
 
   let parsedRows = [];
